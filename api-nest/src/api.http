@@ -1,0 +1,24 @@
+@baseUrl=http://localhost:3000
+
+###
+
+GET {{baseUrl}}/api/teste?nome=cesar
+
+###
+
+GET {{baseUrl}}/api
+
+###
+
+POST {{baseUrl}}/api
+content-type: application/json
+
+{
+    "nome": "leo",
+    "email": "l.martelli@ifsp.edu.br",
+    "cidade": "presidente epitacio"
+}
+
+###
+
+DELETE {{baseUrl}}/api/xxxxx

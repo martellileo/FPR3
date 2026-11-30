@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:3001
+
+### 1. Criar livro -> post /livros
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+    "titulo": "Clean Code",
+    "autor": "Robert C. Martin",
+    "anoPublicacao": 2008,
+    "preco": 89.90
+}
+
+### 2. Listar livros (GET /livros) -> 200
+GET {{baseUrl}}/livros
+
+### 3. 
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+    "titulo": "Clean Code",
+    "autor": "Robert C. Martin"
+}
+
+### 4
+PATCH {{baseUrl}}/livros/1
+Content-Type: application/json
+
+{
+    "preco": 11.90
+}

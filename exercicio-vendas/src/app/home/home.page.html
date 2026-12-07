@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Vendas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-content">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Lista de vendas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (erro) {
+          <ion-note color="danger">{{ erro }}</ion-note>
+          <ion-button expand="block" fill="outline" (click)="carregarVendas()">Tentar novamente</ion-button>
+        } @else if (!vendas.length) {
+          <ion-note>Nenhuma venda cadastrada.</ion-note>
+        } @else {
+          <ion-select
+            label="Venda"
+            label-placement="stacked"
+            [value]="vendaSelecionadaId"
+            (ionChange)="selecionarVenda($event.detail.value)"
+          >
+            @for (venda of vendas; track venda.id) {
+              <ion-select-option [value]="venda.id">
+                Venda #{{ venda.id }} - {{ venda.cliente }}
+              </ion-select-option>
+            }
+          </ion-select>
+
+          @if (vendaSelecionada; as venda) {
+            <ion-item lines="none">
+              <ion-label>
+                <h2>Venda #{{ venda.id }}</h2>
+                <p>Cliente: {{ venda.cliente }}</p>
+                <p>Data: {{ venda.data }}</p>
+              </ion-label>
+              <ion-button color="danger" fill="outline" (click)="alertOpen(venda.id)">
+                Excluir
+              </ion-button>
+            </ion-item>
+
+            @if (!venda.itens.length) {
+              <ion-note>Nenhum item cadastrado nesta venda.</ion-note>
+            } @else {
+              <ion-list lines="full">
+                @for (item of venda.itens; track item.id) {
+                  <ion-item>
+                    <ion-label>
+                      <h2>{{ item.produto }}</h2>
+                      <p>Quantidade: {{ item.quantidade }}</p>
+                      <p>Valor unitário: {{ item.valorUnitario | currency:'BRL' }}</p>
+                      <p>Subtotal: {{ item.quantidade * item.valorUnitario | currency:'BRL' }}</p>
+                    </ion-label>
+                  </ion-item>
+                }
+              </ion-list>
+            }
+
+            <div class="total">
+              <span>Total da venda</span>
+              <strong>{{ valorTotal | currency:'BRL' }}</strong>
+            </div>
+          }
+        }
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>

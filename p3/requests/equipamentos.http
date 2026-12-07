@@ -1,0 +1,134 @@
+@baseUrl = http://localhost:3000
+
+### 1. POST com todos os campos válidos -> 201
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "MONITOR PAT-00001",
+    "patrimonio": "PAT-00001",
+    "categoria": "MONITOR",
+    "status": "DISPONIVEL",
+    "localizacao": "epitacio",
+    "valor": 88.90
+}
+
+### 2. POST de um MONITOR sem informar status -> 201, com status igual a DISPONIVEL
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "MONITOR SEM STATUS",
+    "patrimonio": "PAT-11111",
+    "categoria": "MONITOR",
+    "localizacao": "IFSP",
+    "valor": 100.00
+}
+
+### 3. POST com patrimonio já cadastrado -> 409
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "MONITOR PAT-11111",
+    "patrimonio": "PAT-11111",
+    "categoria": "MONITOR",
+    "valor": 80.99
+}
+
+### 4. POST com nome vazio -> 400
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "patrimonio": "PAT-12345",
+    "categoria": "MONITOR",
+    "status": "DISPONIVEL",
+    "localizacao": "epitacio",
+    "valor": 88.90
+}
+
+### 5. POST com categoria inexistente -> 400
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "Monitor",
+    "patrimonio": "PAT-12345",
+    "categoria": "inexistente",
+    "status": "DISPONIVEL",
+    "localizacao": "epitacio",
+    "valor": 88.90
+}
+
+### 6. POST com campo não declarado no DTO -> 400
+POST {{baseUrl}}/equipamentos
+Content-Type: application/json
+
+{
+    "nome": "Monitor",
+    "patrimonio": "PAT-12345",
+    "categoria": "NOTEBOOK",
+    "status": "DISPONIVEL",
+    "localizacao": "epitacio",
+    "escola": "ifsp",
+    "valor": 88.90
+}
+
+### 7. GET /equipamentos sem filtros -> 200
+GET {{baseUrl}}/equipamentos
+
+### 8. GET com ?categoria=NOTEBOOK -> 200
+GET {{baseUrl}}/equipamentos?categoria=NOTEBOOK
+
+### 9.
+
+### 10.
+
+### 11. GET com ?status=INVALIDO -> 400
+GET {{baseUrl}}/equipamentos?status=INVALIDO
+
+### 12. GET /equipamentos/:id de um equipamento existente -> 200
+GET {{baseUrl}}/equipamentos/1
+
+### 13. GET /equipamentos/:id de um equipamento iexistente -> 404
+GET {{baseUrl}}/equipamentos/999
+
+### 14. GET /equipamentos/abc -> 400 -> ARRUMAR
+GET {{baseUrl}}/equipamentos/abc
+
+### 15. GET /equipamentos/patrimonio/PAT-00001 -> 200
+GET {{baseUrl}}/equipamentos/patrimonio/PAT-00001
+
+### 16. GET /equipamentos/patrimonio/PAT-99999
+GET {{baseUrl}}/equipamentos/patrimonio/PAT-99999
+
+### 17. PATCH alterando apenas o valor -> 200
+PATCH {{baseUrl}}/equipamentos/1
+Content-Type: application/json
+
+{
+    "valor": 100.00
+}
+
+### 18. PATCH com valor negativo
+PATCH {{baseUrl}}/equipamentos/1
+Content-Type: application/json
+
+{
+    "valor": -1.00
+}
+
+### 19. PATCH alterando o status para EMPRESTADO -> 200
+PATCH {{baseUrl}}/equipamentos/1
+Content-Type: application/json
+
+{
+    "status": "EMPRESTADO"
+}
+
+### 20. DELETE do equipamento com status EMPRESTADO -> 409
+DELETE {{baseUrl}}/equipamentos/1
+
+### DELETE de um equipamento DISPONIVEL -> 204
+DELETE {{baseUrl}}/equipamentos/2

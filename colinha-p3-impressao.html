@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manual Completo de Consulta (Colinha P3) — FPR3</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.28;
+      color: #0f172a;
+      background: #fff;
+      padding: 8mm;
+    }
+    header {
+      border-bottom: 2.5px solid #0f172a;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    header h1 { font-size: 13pt; font-weight: 800; letter-spacing: -0.2px; }
+    header span { font-size: 8.4pt; font-weight: 700; color: #334155; }
+    .part-banner {
+      grid-column: 1 / -1;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 10pt;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+      letter-spacing: 0.2px;
+      break-after: avoid;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      align-items: start;
+    }
+    section {
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 6px 7px;
+      break-inside: avoid;
+      background: #fff;
+    }
+    .full { grid-column: 1 / -1; }
+    h2 {
+      font-size: 9.4pt;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-left: 4px solid #1e293b;
+      padding: 2px 6px;
+      border-radius: 2px;
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+    h3 {
+      font-size: 8.6pt;
+      margin: 4px 0 2px;
+      color: #1e293b;
+      border-bottom: 1px dotted #cbd5e1;
+      font-weight: 700;
+    }
+    p, li { margin-bottom: 2px; }
+    ul, ol { padding-left: 15px; margin-bottom: 3px; }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8pt;
+      background: #f1f5f9;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    pre {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 7.6pt;
+      line-height: 1.22;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 4px 5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 3px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      margin: 3px 0;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 2px 4px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #e2e8f0; font-weight: 700; }
+    .warn {
+      background: #fef3c7;
+      border-left: 3px solid #d97706;
+      padding: 3px 5px;
+      font-size: 8pt;
+      margin: 3px 0;
+    }
+    .tip {
+      background: #ecfdf5;
+      border-left: 3px solid #059669;
+      padding: 3px 5px;
+      font-size: 8pt;
+      margin: 3px 0;
+    }
+    .no-print {
+      background: #dbeafe;
+      border: 1px solid #2563eb;
+      padding: 8px 12px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .no-print button {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+      @page { size: A4 portrait; margin: 7mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div>
+      <strong>Manual Completo Pronto para Impressão A4 (Frente e Verso)!</strong><br />
+      Aperte <code>Ctrl + P</code>. Dica: marque <em>"Gráficos de segundo plano"</em> na janela de impressão para manter as faixas e destaques visuais.
+    </div>
+    <button onclick="window.print()">Imprimir / Salvar PDF</button>
+  </div>
+
+  <header>
+    <h1>MANUAL DE CONSULTA P3 — NestJS, TypeORM, MySQL, TypeScript &amp; Ionic</h1>
+    <span>ATENÇÃO: O framework é NestJS (@nestjs/...), NÃO Next.js!</span>
+  </header>
+
+  <div class="grid">
+    <!-- ==================== ROTEIRO ANTI-BRANCO ==================== -->
+    <section class="full">
+      <h2>0. Roteiro Passo a Passo na Prova ("Anti-Branco")</h2>
+      <div class="grid">
+        <div>
+          <h3>Receita Backend (NestJS + TypeORM + MySQL em 8 passos)</h3>
+          <ol>
+            <li>MySQL: <code>CREATE DATABASE db_prova;</code></li>
+            <li>Criar <code>.env</code> na raiz (<code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASS</code>, <code>DB_NAME</code>).</li>
+            <li><code>app.module.ts</code>: <code>ConfigModule.forRoot({ isGlobal: true })</code> + <code>TypeOrmModule.forRootAsync({...})</code> com <code>autoLoadEntities: true</code> e <code>synchronize: true</code>.</li>
+            <li><code>main.ts</code>: <code>app.enableCors()</code> + <code>app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))</code>.</li>
+            <li>Rodar <code>nest g resource produtos --no-spec</code> (REST API + Yes).</li>
+            <li>Editar <code>produto.entity.ts</code> (<code>@Entity</code>, <code>@PrimaryGeneratedColumn</code>, <code>@Column</code>, <code>transformer</code> p/ decimal).</li>
+            <li><strong>CRÍTICO:</strong> em <code>produtos.module.ts</code> colocar <code>imports: [TypeOrmModule.forFeature([Produto])]</code>.</li>
+            <li>Preencher DTOs (<code>class-validator</code> + <code>PartialType</code>), Service (<code>@InjectRepository</code>) e Controller (<code>ParseIntPipe</code>, <code>:id</code>) e testar no <code>.http</code>.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Receita Frontend (Ionic + Angular Standalone em 6 passos)</h3>
+          <ol>
+            <li><code>environment.ts</code>: <code>api: 'http://localhost:3000'</code>.</li>
+            <li><code>main.ts</code>: adicionar <code>provideHttpClient()</code> (ou com <code>withInterceptors([authInterceptor])</code> se tiver JWT).</li>
+            <li>Criar interface do Model (<code>export interface Produto { id: number; ... }</code>).</li>
+            <li>Criar Service com <code>inject(HttpClient)</code>: <code>get</code>, <code>post</code>, <code>patch</code>/<code>put</code>, <code>delete</code>.</li>
+            <li>Em cada Page standalone: declarar todos os componentes no <code>imports: [...]</code> do <code>@Component</code> (<code>IonList</code>, <code>IonItem</code>, <code>IonInput</code>, <code>IonButton</code>, <code>IonSelect</code>, <code>ReactiveFormsModule</code>, <code>RouterLink</code>, <code>CurrencyPipe</code>).</li>
+            <li>Listagem: <code>signal&lt;Produto[]&gt;([])</code> + <code>ionViewDidEnter()</code>. Formulário: <code>NonNullableFormBuilder</code> + <code>Validators</code> + <code>patchValue</code> (e <strong>não enviar</strong> campo <code>id</code> no POST pro NestJS!).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTE 1: NESTJS + TYPEORM + MYSQL ==================== -->
+    <div class="part-banner">PARTE 1 — BACKEND: NestJS + TypeORM + MySQL</div>
+
+    <section>
+      <h2>1. Arquitetura, Fluxo e Comandos CLI</h2>
+      <p><strong>Fluxo:</strong> <code>Cliente &rarr; CORS &rarr; Guards &rarr; Pipes &rarr; Controller &rarr; Service &rarr; Repository &rarr; MySQL</code></p>
+      <table>
+        <tr><th>Peça</th><th>Decorator / Classe</th><th>Responsabilidade</th></tr>
+        <tr><td><strong>Module</strong></td><td><code>@Module({...})</code></td><td>Agrupa controller, service e registra entidades (<code>forFeature</code>)</td></tr>
+        <tr><td><strong>Controller</strong></td><td><code>@Controller('livros')</code></td><td>Mapeia rotas HTTP (<code>@Get/@Post/@Patch/@Delete</code>)</td></tr>
+        <tr><td><strong>Service</strong></td><td><code>@Injectable()</code></td><td>Regras de negócio, lança exceções e chama o <code>Repository</code></td></tr>
+        <tr><td><strong>Entity</strong></td><td><code>@Entity('livros')</code></td><td>Classe que define colunas e tipos da tabela no MySQL</td></tr>
+        <tr><td><strong>DTO</strong></td><td><code>class</code> + decorators</td><td>Valida o JSON de entrada (<strong>tem que ser class</strong>, pois <code>interface</code> some no JS!)</td></tr>
+        <tr><td><strong>Pipe</strong></td><td><code>ValidationPipe</code> / <code>ParseIntPipe</code></td><td>Valida e converte dados antes de entrar no método do controller</td></tr>
+      </table>
+      <pre># 1. Criar e rodar projeto NestJS (escolher npm quando perguntar)
+npm i -g @nestjs/cli
+nest new livraria-api
+cd livraria-api
+npm run start:dev   # Sobe em http://localhost:3000 com hot-reload (Ctrl+C para)
+# Outros scripts: npm run start | npm run build | npm run start:prod | npm test
+
+# 2. Instalar pacotes (TypeORM + MySQL + .env + Validação)
+npm i @nestjs/typeorm typeorm mysql2 @nestjs/config class-validator class-transformer @nestjs/mapped-types
+# (Se tiver autenticação JWT: npm i @nestjs/jwt)
+
+# 3. Atalho CRUD completo (opções: REST API + Yes):
+nest g resource livros --no-spec
+
+# 4. Ou gerar peça por peça (--no-spec pula .spec.ts | --flat sem subpasta):
+nest g module livros
+nest g controller livros --no-spec
+nest g service livros --no-spec
+nest g class livros/entities/livro.entity --no-spec --flat
+nest g class livros/dto/create-livro.dto --no-spec --flat
+nest g class livros/dto/update-livro.dto --no-spec --flat</pre>
+    </section>
+
+    <section>
+      <h2>2. Configuração (.env, AppModule, Module e main.ts)</h2>
+      <pre># .env (raiz do projeto — nunca versionar no Git!)
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASS=ifsp
+DB_NAME=db_livraria</pre>
+      <pre>// src/app.module.ts
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }), // Lê .env globalmente
+    TypeOrmModule.forRootAsync({              // Espera ler .env antes de conectar
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) =&gt; ({
+        type: 'mysql',
+        host: config.get&lt;string&gt;('DB_HOST'),
+        port: Number(config.get&lt;string&gt;('DB_PORT')),
+        username: config.get&lt;string&gt;('DB_USER'),
+        password: config.get&lt;string&gt;('DB_PASS'),
+        database: config.get&lt;string&gt;('DB_NAME'),
+        autoLoadEntities: true, // Carrega entidades dos forFeature()
+        synchronize: true,      // Cria/altera tabelas (SÓ EM DEV! Apaga colunas em prod)
+        extra: { allowPublicKeyRetrieval: true }, // Evita erro no MySQL 8.4
+      }),
+    }),
+    LivrosModule,
+  ],
+}) export class AppModule {}</pre>
+      <pre>// src/livros/livros.module.ts -> SEM forFeature DÁ ERRO DE INJEÇÃO!
+@Module({
+  imports: [TypeOrmModule.forFeature([Livro])],
+  controllers: [LivrosController],
+  providers: [LivrosService],
+  exports: [LivrosService], // Só se outro módulo precisar usar LivrosService
+}) export class LivrosModule {}</pre>
+    </section>
+
+    <section>
+      <h2>3. ValidationPipe Global &amp; Mass Assignment (main.ts)</h2>
+      <pre>// src/main.ts
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.enableCors(); // Libera chamadas do Ionic (:8100) / Angular (:4200)
+
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,            // Remove campos sem decorator no DTO
+    forbidNonWhitelisted: true, // Retorna 400 se vier campo extra (depende de whitelist)
+    transform: true,            // Converte JSON em instância real do DTO
+  }));
+
+  await app.listen(process.env.PORT ?? 3000);
+}
+bootstrap();</pre>
+      <div class="warn">
+        <strong>QUESTÃO CERTA DE PROVA (Mass Assignment — Ex. 5):</strong><br />
+        • Sem <code>whitelist: true</code>, se enviarem <code>{"id": 100, "titulo": "X", "autor": "Y"}</code> no POST, o <code>save()</code> recebe <code>id: 100</code> e <strong>força o ID 100 ou sobrescreve (UPDATE)</strong> o registro 100 existente!<br />
+        • Só <code>whitelist: true</code> ignora campos errados em silêncio (ex: <code>"preço"</code> com ç). Somando <code>forbidNonWhitelisted: true</code>, a API avisa na hora com <code>400 Bad Request: property preço should not exist</code>.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Entity Completa (<code>src/livros/entities/livro.entity.ts</code>)</h2>
+      <pre>import { Column, CreateDateColumn, DeleteDateColumn, Entity,
+         PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+
+@Entity('livros')
+export class Livro {
+  @PrimaryGeneratedColumn() id: number; // INT AUTO_INCREMENT PK
+
+  @Column({ length: 150 }) titulo: string; // VARCHAR(150) NOT NULL
+  @Column({ length: 100 }) autor: string;
+  @Column({ length: 20, unique: true, nullable: true }) isbn: string | null;
+  @Column({ length: 80, nullable: true }) editora: string | null;
+  @Column({ name: 'ano_publicacao', type: 'int', nullable: true })
+  anoPublicacao: number | null;
+  @Column({ type: 'boolean', default: true }) ativo: boolean;
+
+  @Column({
+    type: 'decimal', precision: 10, scale: 2, default: 0,
+    // PEGADINHA: MySQL devolve DECIMAL como string ("89.90")!
+    transformer: {
+      to: (value: number) =&gt; value,
+      from: (value: string | null) =&gt; (value === null ? 0 : parseFloat(value)),
+    },
+  })
+  preco: number;
+
+  @CreateDateColumn({ name: 'criado_em' }) criadoEm: Date;
+  @UpdateDateColumn({ name: 'atualizado_em' }) atualizadoEm: Date;
+  @DeleteDateColumn({ name: 'deletado_em' }) deletadoEm: Date | null; // Soft Delete
+}</pre>
+    </section>
+
+    <section>
+      <h2>5. Relacionamentos no TypeORM (1:N e N:1 com FK)</h2>
+      <p>Exemplo: 1 <code>Categoria</code> tem N <code>Livro</code> (ou 1 <code>Venda</code> tem N <code>ItemVenda</code>):</p>
+      <h3>src/categorias/entities/categoria.entity.ts &amp; src/livros/entities/livro.entity.ts</h3>
+      <pre>// Lado "1" (categoria.entity.ts)
+@Entity('categorias')
+export class Categoria {
+  @PrimaryGeneratedColumn() id: number;
+  @Column({ length: 80 }) nome: string;
+
+  @OneToMany(() =&gt; Livro, (livro) =&gt; livro.categoria)
+  livros: Livro[]; // Não cria coluna no banco, apenas lista inversa
+}
+
+// Lado "N" — onde fica a chave estrangeira! (livro.entity.ts)
+@Column({ name: 'categoria_id' })
+categoriaId: number; // Permite gravar enviando apenas categoriaId no DTO!
+
+@ManyToOne(() =&gt; Categoria, (cat) =&gt; cat.livros, {
+  eager: true,          // Já traz os dados da categoria no find()
+  onDelete: 'RESTRICT', // ou 'CASCADE' / 'SET NULL'
+})
+@JoinColumn({ name: 'categoria_id' })
+categoria: Categoria;</pre>
+      <div class="tip">Se não usar <code>eager: true</code>, carregue no Service com: <code>this.repo.find({ relations: ['categoria'] })</code>.</div>
+    </section>
+
+    <section>
+      <h2>6. DTOs, class-validator e Mapped Types</h2>
+      <h3>src/livros/dto/create-livro.dto.ts &amp; src/livros/dto/update-livro.dto.ts</h3>
+      <pre>// create-livro.dto.ts
+export class CreateLivroDto {
+  @IsString() @IsNotEmpty() @MaxLength(150) titulo: string;
+  @IsString() @IsNotEmpty() @MaxLength(100) autor: string;
+  @IsOptional() @IsISBN() isbn?: string;
+  @IsOptional() @IsString() @MaxLength(80) editora?: string;
+  @IsOptional() @IsInt() @Min(1000) @Max(2100) anoPublicacao?: number;
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) preco?: number;
+}
+// update-livro.dto.ts -> Copia tudo tornando opcional (@IsOptional)
+export class UpdateLivroDto extends PartialType(CreateLivroDto) {}
+// Outros: PickType(CreateDto, ['preco']), OmitType(CreateDto, ['senha'])</pre>
+      <table>
+        <tr><th>Decorators úteis</th><th>Regra aplicada</th></tr>
+        <tr><td><code>@IsString()</code> / <code>@IsNotEmpty()</code></td><td>Texto obrigatório (rejeita <code>""</code>, <code>null</code>, números)</td></tr>
+        <tr><td><code>@MinLength(3)</code> / <code>@MaxLength(80)</code></td><td> Limite mínimo e máximo de caracteres</td></tr>
+        <tr><td><code>@IsEmail()</code> / <code>@IsISBN()</code></td><td>Formato de e-mail / ISBN-10 ou 13</td></tr>
+        <tr><td><code>@IsInt()</code> / <code>@IsPositive()</code></td><td>Inteiro (rejeita <code>20.5</code>) / Maior que zero (<code>&gt; 0</code>)</td></tr>
+        <tr><td><code>@IsNumber({ maxDecimalPlaces: 2 })</code></td><td>Decimal com até 2 casas + usar <code>@Min(0)</code></td></tr>
+        <tr><td><code>@IsBoolean()</code> / <code>@IsDateString()</code></td><td><code>true/false</code> / Data ISO (<code>"2026-12-07"</code>)</td></tr>
+        <tr><td><code>@IsIn(['ABERTO', 'PAGO'])</code></td><td>Aceita apenas valores da lista</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Service Completo (<code>src/livros/livros.service.ts</code>)</h2>
+      <pre>@Injectable()
+export class LivrosService {
+  constructor(@InjectRepository(Livro) private repo: Repository&lt;Livro&gt;) {}
+
+  private async salvar(livro: Livro): Promise&lt;Livro&gt; {
+    try { return await this.repo.save(livro); }
+    catch (e: any) {
+      if (e?.code === 'ER_DUP_ENTRY') // MySQL errno 1062 (coluna UNIQUE)
+        throw new ConflictException('Registro duplicado (ISBN/E-mail)'); // 409
+      throw e;
+    }
+  }
+  create(dto: CreateLivroDto) {
+    const livro = this.repo.create(dto); // SÓ instancia na memória!
+    return this.salvar(livro);           // Executa INSERT
+  }
+  findAll(autor?: string, page = 1, limit = 10) {
+    const take = Math.max(1, limit);
+    const skip = (Math.max(1, page) - 1) * take;
+    return this.repo.find({
+      where: autor ? { autor } : {},
+      order: { id: 'ASC' }, take, skip,
+    });
+  }
+  // Se pedir paginação com total de páginas:
+  async findPaginado(page = 1, limit = 10) {
+    const [data, total] = await this.repo.findAndCount({
+      take: limit, skip: (page - 1) * limit,
+    });
+    return { data, total, page, totalPages: Math.ceil(total / limit) };
+  }
+  async findOne(id: number) {
+    const livro = await this.repo.findOneBy({ id });
+    if (!livro) throw new NotFoundException(`Id ${id} não encontrado`); // 404
+    return livro;
+  }
+  async update(id: number, dto: UpdateLivroDto) {
+    const livro = await this.repo.preload({ id, ...dto }); // busca + mescla
+    if (!livro) throw new NotFoundException(`Id ${id} não encontrado`);
+    return this.salvar(livro); // Como já tem id -> UPDATE
+  }
+  async remove(id: number) {
+    const livro = await this.findOne(id);
+    await this.repo.softRemove(livro); // Lógico (ou .remove(livro) p/ DELETE físico)
+  }
+}</pre>
+      <pre>// Operadores de consulta (importar de 'typeorm'):
+where: { titulo: ILike(`%${busca}%`) }            // LIKE case-insensitive
+where: { preco: Between(20, 100) }                // MoreThan(0), LessThanOrEqual(50)
+where: { id: In([1, 2, 3]), editora: Not(IsNull()) }
+where: [{ titulo: ILike(q) }, { autor: ILike(q) }] // Array = OR | Objeto = AND</pre>
+    </section>
+
+    <section>
+      <h2>8. Controller (<code>src/livros/livros.controller.ts</code>), Status &amp; Auth JWT</h2>
+      <pre>@Controller('livros')
+export class LivrosController {
+  constructor(private readonly service: LivrosService) {}
+
+  @Post() // 201 Created
+  create(@Body() dto: CreateLivroDto) { return this.service.create(dto); }
+
+  @Get() // 200 OK -> GET /livros?autor=...&amp;page=1&amp;limit=10
+  findAll(
+    @Query('autor') autor?: string,
+    @Query('page', new ParseIntPipe({ optional: true })) page = 1,
+    @Query('limit', new ParseIntPipe({ optional: true })) limit = 10,
+  ) { return this.service.findAll(autor, page, limit); }
+
+  @Get('find') // OBRIGATÓRIO vir ANTES de @Get(':id')!
+  findByTitulo(@Query('titulo') t = '') { return this.service.findByTitulo(t); }
+
+  @Get(':id') // ParseIntPipe: '/livros/abc' -> 400 Bad Request
+  findOne(@Param('id', ParseIntPipe) id: number) { return this.service.findOne(id); }
+
+  @Patch(':id') // CUIDADO: não esquecer os dois-pontos ':id'!
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateLivroDto) {
+    return this.service.update(id, dto);
+  }
+
+  @Delete(':id') @HttpCode(HttpStatus.NO_CONTENT) // 204 No Content
+  remove(@Param('id', ParseIntPipe) id: number) { return this.service.remove(id); }
+}</pre>
+      <table>
+        <tr><th>Status</th><th>Exceção / Quando usar</th></tr>
+        <tr><td><code>200 / 201 / 204</code></td><td>OK (GET/PATCH) / Created (POST) / No Content (DELETE)</td></tr>
+        <tr><td><code>400 Bad Request</code></td><td><code>BadRequestException</code>, falha no DTO ou <code>ParseIntPipe</code></td></tr>
+        <tr><td><code>401 / 403</code></td><td><code>UnauthorizedException</code> (login/token) / <code>ForbiddenException</code> (role)</td></tr>
+        <tr><td><code>404 / 409</code></td><td><code>NotFoundException</code> (id não existe) / <code>ConflictException</code> (UNIQUE)</td></tr>
+      </table>
+      <h3>src/auth/auth.module.ts, auth.service.ts, auth.guard.ts &amp; tasks.controller.ts</h3>
+      <pre>// Resumo JWT no NestJS (@nestjs/jwt):
+// Login: return { access_token: await this.jwt.signAsync({ sub: u.id, role: u.role }) };
+// Guard: const [type, token] = (req.headers['authorization'] ?? '').split(' ');
+//        req.user = await this.jwt.verifyAsync(token); // falha -> UnauthorizedException
+// No Controller: @UseGuards(AuthGuard) e lê usuário com req.user.sub</pre>
+    </section>
+
+    <section class="full">
+      <h2>9. Comandos MySQL, Formato REST Client (.http) e Tabela de Troubleshooting</h2>
+      <div class="grid">
+        <div>
+          <pre>-- Comandos MySQL essenciais:
+CREATE DATABASE IF NOT EXISTS db_livraria;
+USE db_livraria;
+SHOW TABLES;
+DESCRIBE livros;
+SELECT * FROM livros WHERE deletado_em IS NULL ORDER BY id ASC;</pre>
+          <pre>### Formato requests/livros.http (LINHA EM BRANCO antes do JSON!)
+@baseUrl = http://localhost:3000
+
+### Criar livro
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Clean Code",
+  "autor": "Robert C. Martin",
+  "preco": 89.90
+}</pre>
+        </div>
+        <div>
+          <table>
+            <tr><th>Erro / Sintoma</th><th>Causa e Solução Imediata</th></tr>
+            <tr><td><code>ECONNREFUSED 3306</code></td><td>MySQL parado &rarr; iniciar serviço/XAMPP/Docker.</td></tr>
+            <tr><td><code>Unknown database</code></td><td>TypeORM não cria o banco &rarr; rodar <code>CREATE DATABASE</code>.</td></tr>
+            <tr><td><code>PUBLIC_KEY_RETRIEVAL</code></td><td>MySQL 8.4 &rarr; <code>extra: { allowPublicKeyRetrieval: true }</code>.</td></tr>
+            <tr><td><code>Can't resolve ...Service</code></td><td>Falta <code>TypeOrmModule.forFeature([Livro])</code> no Module.</td></tr>
+            <tr><td><code>EntityMetadataNotFound</code></td><td>Classe sem <code>@Entity()</code> ou falta <code>autoLoadEntities: true</code>.</td></tr>
+            <tr><td>DTO não valida nada</td><td>Falta <code>useGlobalPipes(new ValidationPipe(...))</code> ou usou <code>interface</code>.</td></tr>
+            <tr><td><code>Cannot PATCH /livros/1</code></td><td>Escreveu <code>@Patch('id')</code> sem dois-pontos &rarr; usar <code>@Patch(':id')</code>.</td></tr>
+            <tr><td><code>preco</code> vem string <code>"89.90"</code></td><td>Falta <code>transformer</code> com <code>parseFloat</code> na coluna <code>decimal</code>.</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTE 2: TYPESCRIPT ==================== -->
+    <div class="part-banner">PARTE 2 — REVISÃO DE TYPESCRIPT</div>
+
+    <section>
+      <h2>10. Tipos, Interfaces, Classes e Utility Types</h2>
+      <pre>// Tipos, Union Types e Opcionais
+let ano: number | null = null;
+let status: 'ABERTO' | 'PAGO' | 'CANCELADO' = 'ABERTO';
+
+export interface Venda {        // Some no JS -> ideal p/ Models no Ionic
+  id: number;
+  cliente: string;
+  obs?: string;                 // '?' = opcional (string | undefined)
+  itens: ItemVenda[];
+}
+
+// Utility Types nativos:
+type CriarLivro = Omit&lt;Livro, 'id' | 'criadoEm'&gt;; // tira campos
+type EditarLivro = Partial&lt;Livro&gt;;                // tudo opcional (PATCH)
+type Resumo = Pick&lt;Livro, 'id' | 'titulo'&gt;;       // escolhe campos</pre>
+    </section>
+
+    <section>
+      <h2>11. Operadores Modernos e Cola de Arrays (map/filter/find/reduce)</h2>
+      <pre>// Optional Chaining (?.) e Nullish Coalescing (??)
+// '??' só cai no padrão se for null/undefined (preserva 0 e ''!)
+const idInicial = vendas[0]?.id ?? null;
+const porta = Number(process.env.PORT ?? 3000);
+const mesclado = { id, ...dto };          // Spread em objeto
+const copia = [...lista, novoItem];       // Spread em array
+
+// Métodos de Array mais cobrados:
+const ativos = lista.filter(x =&gt; x.ativo);
+const semExcluido = lista.filter(x =&gt; x.id !== idRemovido);
+const busca = lista.filter(x =&gt; x.nome.toLowerCase().includes(q));
+const achado = lista.find(x =&gt; String(x.id) === String(id));
+const nomes = lista.map(x =&gt; x.nome);
+const totalVenda = itens.reduce((acc, i) =&gt; acc + i.qtd * i.preco, 0);</pre>
+    </section>
+
+    <!-- ==================== PARTE 3: IONIC + ANGULAR ==================== -->
+    <div class="part-banner">PARTE 3 — FRONTEND: Ionic + Angular Standalone (CRUD, Formulários e JWT)</div>
+
+    <section>
+      <h2>12. Setup Ionic, Rotas e HttpClient Service</h2>
+      <h3>src/main.ts, src/environments/environment.ts &amp; src/app/app.routes.ts</h3>
+      <pre>// main.ts: provideIonicAngular(), provideHttpClient(withInterceptors([authInterceptor])), provideRouter(routes)
+// environment.ts: export const environment = { production: false, api: 'http://localhost:3000' };
+
+// app.routes.ts
+export const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'login', loadComponent: () =&gt; import('./login/login.page').then(m =&gt; m.LoginPage), canActivate: [guestGuard] },
+  { path: 'home', loadComponent: () =&gt; import('./home/home.page').then(m =&gt; m.HomePage), canActivate: [authGuard] },
+  { path: 'form', loadComponent: () =&gt; import('./form/form.page').then(m =&gt; m.FormPage) },
+  { path: 'form/:id', loadComponent: () =&gt; import('./form/form.page').then(m =&gt; m.FormPage) },
+];</pre>
+      <h3>src/app/services/livros.service.ts</h3>
+      <pre>// livros.service.ts (retorna Observable -> só executa no .subscribe!)
+@Injectable({ providedIn: 'root' })
+export class LivrosService {
+  private http = inject(HttpClient);
+  private url = `${environment.api}/livros`;
+
+  listar() { return this.http.get&lt;Livro[]&gt;(this.url); }
+  buscarPorId(id: string | number) { return this.http.get&lt;Livro&gt;(`${this.url}/${id}`); }
+  criar(d: Partial&lt;Livro&gt;) { return this.http.post&lt;Livro&gt;(this.url, d); }
+  atualizar(id: string | number, d: Partial&lt;Livro&gt;) { return this.http.patch&lt;Livro&gt;(`${this.url}/${id}`, d); }
+  remover(id: number) { return this.http.delete&lt;void&gt;(`${this.url}/${id}`); }
+}</pre>
+      <p><strong>Hooks:</strong> <code>ngOnInit()</code> roda <strong>1 vez</strong> (bom p/ ler <code>:id</code> no form); <code>ionViewDidEnter()</code> roda <strong>sempre que a tela aparece/volta</strong> (ideal p/ recarregar listagem!).</p>
+    </section>
+
+    <section>
+      <h2>13. Autenticação JWT no Ionic (Service, Interceptor e 3 Guards)</h2>
+      <h3>src/app/services/login.service.ts, src/app/interceptors/auth-interceptor.ts &amp; src/app/guards/*.ts</h3>
+      <pre>// LoginService (npm i jwt-decode)
+@Injectable({ providedIn: 'root' })
+export class LoginService {
+  private http = inject(HttpClient);
+  login(d: { email: string; password: string }) {
+    return this.http.post&lt;{ access_token: string }&gt;(`${environment.api}/auth/login`, d);
+  }
+  setToken(t: string) { localStorage.setItem('TOKEN', t); }
+  getToken() { return localStorage.getItem('TOKEN'); }
+  logout() { localStorage.removeItem('TOKEN'); }
+  getPayload(): any | null {
+    try { return this.getToken() ? jwtDecode(this.getToken()!) : null; } catch { return null; }
+  }
+}
+
+// authInterceptor: anexa "Authorization: Bearer <token>" em toda chamada HTTP
+export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const t = inject(LoginService).getToken();
+  return next(t ? req.clone({ headers: req.headers.set('Authorization', `Bearer ${t}`) }) : req);
+};
+
+// Os 3 Guards da P2 (implementação 100% correta):
+export const authGuard: CanActivateFn = () =&gt;
+  inject(LoginService).getToken() ? true : (inject(Router).navigate(['/login']), false);
+
+export const guestGuard: CanActivateFn = () =&gt;
+  !inject(LoginService).getToken() ? true : (inject(Router).navigate(['/home']), false);
+
+export const adminGuard: CanActivateFn = () =&gt; {
+  const user = inject(LoginService).getPayload();
+  return user?.role === 'admin' ? true : (inject(Router).navigate(['/home']), false);
+};</pre>
+    </section>
+
+    <section>
+      <h2>14. Listagem (<code>src/app/home/home.page.ts</code> e <code>home.page.html</code>)</h2>
+      <h3>src/app/home/home.page.ts</h3>
+      <pre>// Lembre de pôr IonList, IonItem, IonButton, IonSearchbar, CurrencyPipe em imports: [...]!
+export class HomePage {
+  private service = inject(LivrosService);
+  protected router = inject(Router);
+  private alertCtrl = inject(AlertController);
+  private toastCtrl = inject(ToastController);
+
+  protected livros = signal&lt;Livro[]&gt;([]);
+  private todos: Livro[] = [];
+
+  constructor() { addIcons({ personCircle, trash }); }
+  ionViewDidEnter() { this.carregar(); }
+
+  carregar() {
+    this.service.listar().subscribe({
+      next: (res) =&gt; { this.todos = res; this.livros.set(res); },
+      error: () =&gt; this.toast('Erro ao carregar API', 'danger'),
+    });
+  }
+  buscar(ev: Event) {
+    const q = (ev.target as HTMLIonSearchbarElement).value?.toLowerCase() ?? '';
+    this.livros.set(this.todos.filter(l =&gt; l.titulo.toLowerCase().includes(q)));
+  }
+  async confirmarExclusao(id: number) {
+    const a = await this.alertCtrl.create({
+      header: 'Confirmar', message: `Excluir item #${id}?`,
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Sim', role: 'destructive', handler: () =&gt; this.remover(id) },
+      ],
+    });
+    await a.present();
+  }
+  remover(id: number) {
+    this.service.remover(id).subscribe({
+      next: () =&gt; {
+        this.livros.update(l =&gt; l.filter(x =&gt; x.id !== id));
+        this.toast('Excluído com sucesso!', 'success');
+      },
+    });
+  }
+  async toast(message: string, color: 'success' | 'danger') {
+    (await this.toastCtrl.create({ message, color, duration: 2500, position: 'top' })).present();
+  }
+}</pre>
+      <h3>src/app/home/home.page.html</h3>
+      <pre>&lt;ion-searchbar [debounce]="400" (ionInput)="buscar($event)" /&gt;
+&lt;ion-list&gt;
+  @for (item of livros(); track item.id) {
+    &lt;ion-item&gt;
+      &lt;ion-label&gt;
+        &lt;h2&gt;{{ item.titulo }}&lt;/h2&gt;
+        &lt;p&gt;{{ item.autor }} — {{ item.preco | currency:'BRL' }}&lt;/p&gt;
+      &lt;/ion-label&gt;
+      &lt;ion-button (click)="router.navigate(['/form', item.id])"&gt;Editar&lt;/ion-button&gt;
+      &lt;ion-button color="danger" (click)="confirmarExclusao(item.id)"&gt;Excluir&lt;/ion-button&gt;
+    &lt;/ion-item&gt;
+  } @empty { &lt;ion-note&gt;Nenhum registro encontrado.&lt;/ion-note&gt; }
+&lt;/ion-list&gt;</pre>
+    </section>
+
+    <section>
+      <h2>15. Formulário Reativo (<code>src/app/livro-form/livro-form.page.ts</code> e <code>.html</code>)</h2>
+      <h3>src/app/livro-form/livro-form.page.ts</h3>
+      <pre>export class FormPage implements OnInit {
+  private fb = inject(NonNullableFormBuilder);
+  private service = inject(LivrosService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  protected categorias = signal&lt;Categoria[]&gt;([]);
+  protected id = this.route.snapshot.paramMap.get('id'); // null se for cadastro
+
+  // NÃO coloque 'id: [0]' aqui se o NestJS usa forbidNonWhitelisted: true!
+  protected form = this.fb.group({
+    titulo: ['', [Validators.required, Validators.minLength(2)]],
+    autor: ['', [Validators.required]],
+    preco: [0, [Validators.required, Validators.min(0)]],
+    categoriaId: [0], // p/ ion-select se houver relacionamento
+  });
+
+  ngOnInit() {
+    if (this.id) {
+      // patchValue preenche os campos do form e ignora campos extras (id, criadoEm)!
+      this.service.buscarPorId(this.id).subscribe(d =&gt; this.form.patchValue(d));
+    }
+  }
+
+  salvar() {
+    if (this.form.invalid) return;
+    const dados = this.form.getRawValue();
+    const req$ = this.id
+      ? this.service.atualizar(this.id, dados)
+      : this.service.criar(dados);
+    req$.subscribe(() =&gt; this.router.navigate(['/home']));
+  }
+}</pre>
+      <h3>src/app/livro-form/livro-form.page.html</h3>
+      <pre>&lt;form [formGroup]="form" (ngSubmit)="salvar()"&gt;
+  &lt;ion-list&gt;
+    &lt;ion-item&gt;
+      &lt;ion-input label="Título" labelPlacement="stacked" formControlName="titulo" /&gt;
+    &lt;/ion-item&gt;
+    @if (form.controls.titulo.touched &amp;&amp; form.controls.titulo.invalid) {
+      &lt;ion-note color="danger"&gt;Título obrigatório.&lt;/ion-note&gt;
+    }
+    &lt;ion-item&gt;
+      &lt;ion-input label="Autor" labelPlacement="stacked" formControlName="autor" /&gt;
+    &lt;/ion-item&gt;
+    &lt;ion-item&gt;
+      &lt;ion-input label="Preço" type="number" labelPlacement="stacked" formControlName="preco" /&gt;
+    &lt;/ion-item&gt;
+    &lt;ion-item&gt;
+      &lt;ion-select label="Categoria" labelPlacement="stacked" formControlName="categoriaId"&gt;
+        @for (c of categorias(); track c.id) {
+          &lt;ion-select-option [value]="c.id"&gt;{{ c.nome }}&lt;/ion-select-option&gt;
+        }
+      &lt;/ion-select&gt;
+    &lt;/ion-item&gt;
+  &lt;/ion-list&gt;
+  &lt;ion-button color="medium" routerLink="/home"&gt;Cancelar&lt;/ion-button&gt;
+  &lt;ion-button type="submit" [disabled]="form.invalid"&gt;Salvar&lt;/ion-button&gt;
+&lt;/form&gt;</pre>
+      <div class="warn"><strong>Pegadinha Ionic &harr; NestJS:</strong> Se mandar <code>id: 0</code> no POST para uma API NestJS com <code>forbidNonWhitelisted: true</code>, ela rejeita com <code>400 Bad Request (property id should not exist)</code>!</div>
+    </section>
+  </div>
+</body>
+</html>

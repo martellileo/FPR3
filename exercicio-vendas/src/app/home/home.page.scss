@@ -1,0 +1,18 @@
+.page-content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 16px;
+  font-size: 1.2rem;
+}
+
+.total strong {
+  color: var(--ion-color-primary);
+  font-size: 1.5rem;
+}

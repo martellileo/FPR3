@@ -1,0 +1,7 @@
+{
+  "name": "exercicio-vendas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

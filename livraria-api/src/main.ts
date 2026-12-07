@@ -4,6 +4,7 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -11,8 +12,7 @@ async function bootstrap() {
       forbidNonWhitelisted: true, // rejeita requisições com campos extras
       transform: true, // converte payloads para instâncias dos DTOs
     }),
-  )
-
+  );
 
   await app.listen(process.env.PORT ?? 3001);
 }

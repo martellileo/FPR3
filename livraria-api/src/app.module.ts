@@ -20,7 +20,7 @@ import { UsuariosModule } from './usuarios/usuarios.module';
         database: config.get<string>('DB_NAME'),
         autoLoadEntities: true,
         synchronize: true, // somente em desenvolvimento!
-        
+        extra: { allowPublicKeyRetrieval: true },
       }),
     }),
     LivrosModule,

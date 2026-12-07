@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:3000
+
+### ================= CATEGORIAS =================
+
+### Criar categoria (201)
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Clássicos"
+}
+
+### Listar categorias (200)
+GET {{baseUrl}}/categorias
+
+### Buscar categoria com seus drinks (200)
+GET {{baseUrl}}/categorias/1
+
+### ================= DRINKS =================
+
+### Criar drink (201)
+POST {{baseUrl}}/drinks
+Content-Type: application/json
+
+{
+  "nome": "Negroni",
+  "baseAlcoolica": "Gin",
+  "ingredientes": "Gin, Campari, Vermute Rosso",
+  "volumeMl": 120,
+  "alcoolico": true,
+  "preco": 38.90,
+  "categoriaId": 1
+}
+
+### Teste de pegadinha: Mass Assignment / campo extra (400)
+POST {{baseUrl}}/drinks
+Content-Type: application/json
+
+{
+  "id": 99,
+  "nome": "Mojito",
+  "baseAlcoolica": "Rum",
+  "preco": 32.00
+}
+
+### Teste de duplicado: repetir nome (409)
+POST {{baseUrl}}/drinks
+Content-Type: application/json
+
+{
+  "nome": "Negroni",
+  "baseAlcoolica": "Gin",
+  "preco": 38.90
+}
+
+### Listar drinks (200)
+GET {{baseUrl}}/drinks
+
+### Filtrar por base alcoólica (200)
+GET {{baseUrl}}/drinks?baseAlcoolica=Gin
+
+### Buscar por nome - rota fixa antes de :id (200)
+GET {{baseUrl}}/drinks/find?nome=Neg
+
+### Teste ParseIntPipe: ID inválido (400)
+GET {{baseUrl}}/drinks/abc
+
+### Teste NotFound: ID inexistente (404)
+GET {{baseUrl}}/drinks/9999
+
+### Atualizar drink (200)
+PATCH {{baseUrl}}/drinks/1
+Content-Type: application/json
+
+{
+  "preco": 41.50
+}
+
+### Soft delete do drink (204)
+DELETE {{baseUrl}}/drinks/1

@@ -34,7 +34,7 @@ export class UsersService {
     return this.httpClient.delete(`${this.urlBase}/${id}`);
   }
 
-    public alterar(user: User) {
+  public alterar(user: User) {
     // PUT http://localhost:3000/users/:id
     return this.httpClient.put<User>(`${this.urlBase}/${user.id}`, user);
   }

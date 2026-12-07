@@ -1,32 +1,152 @@
 @baseUrl = http://localhost:3001
 
-### 1. Criar livro -> post /livros
+# ==========================================================
+# PARTE 1: CRUD COMPLETO E VALIDAÇÕES DO PDF (Itens 1 a 11)
+# ==========================================================
+
+### 1. Criar livro (POST /livros) -> 201
 POST {{baseUrl}}/livros
 Content-Type: application/json
 
 {
-    "titulo": "Clean Code",
-    "autor": "Robert C. Martin",
-    "anoPublicacao": 2008,
-    "preco": 89.90
+  "titulo": "Clean Code",
+  "autor": "Robert C. Martin",
+  "isbn": "978-0-13-235088-4",
+  "editora": "Prentice Hall",
+  "anoPublicacao": 2008,
+  "preco": 89.90
 }
 
 ### 2. Listar livros (GET /livros) -> 200
 GET {{baseUrl}}/livros
 
-### 3. 
-POST {{baseUrl}}/livros
-Content-Type: application/json
+### 3. Buscar por id (GET /livros/1) -> 200
+GET {{baseUrl}}/livros/1
 
-{
-    "titulo": "Clean Code",
-    "autor": "Robert C. Martin"
-}
-
-### 4
+### 4. Atualizar somente o preço (PATCH /livros/1) -> 200
 PATCH {{baseUrl}}/livros/1
 Content-Type: application/json
 
 {
-    "preco": 11.90
+  "preco": 79.90
+}
+
+### 5. Remover com Soft Delete (DELETE /livros/1) -> 204 (Ex. 4)
+DELETE {{baseUrl}}/livros/1
+
+### 6. Título vazio -> 400 (@IsNotEmpty)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "autor": "Fulano"
+}
+
+### 7. Campo desconhecido -> 400 (forbidNonWhitelisted)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "X",
+  "autor": "Y",
+  "campoInvalido": "123"
+}
+
+### 8. Ano não inteiro -> 400 (@IsInt)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "X",
+  "autor": "Y",
+  "anoPublicacao": 2008.5
+}
+
+### 9. PATCH com título vazio -> 400 (regras herdadas pelo PartialType)
+PATCH {{baseUrl}}/livros/1
+Content-Type: application/json
+
+{
+  "titulo": ""
+}
+
+### 10. Id inexistente (ou removido por soft delete) -> 404 (NotFoundException)
+GET {{baseUrl}}/livros/999
+
+### 11. Id não numérico -> 400 (ParseIntPipe)
+GET {{baseUrl}}/livros/abc
+
+
+# ==========================================================
+# PARTE 2: EXERCÍCIOS PROPOSTOS DO PDF (Seção 16: Ex. 1 a 6)
+# ==========================================================
+
+### Ex 1a. ISBN inválido -> 400 (@IsISBN)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Refactoring",
+  "autor": "Martin Fowler",
+  "isbn": "isbn-invalido-123"
+}
+
+### Ex 1b. Criar livro com ISBN válido -> 201
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "The Pragmatic Programmer",
+  "autor": "Andrew Hunt",
+  "isbn": "978-0-13-595705-9",
+  "editora": "Addison-Wesley",
+  "anoPublicacao": 2019,
+  "preco": 120.00
+}
+
+### Ex 1c. ISBN duplicado -> 409 Conflict (ConflictException)
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Outro Livro Mesmo ISBN",
+  "autor": "Outro Autor",
+  "isbn": "978-0-13-595705-9"
+}
+
+### Ex 2a. Filtrar por autor exato (GET /livros?autor=...) -> 200
+GET {{baseUrl}}/livros?autor=Andrew%20Hunt
+
+### Ex 2b. Busca parcial por título feita em aula (GET /livros/find?titulo=...) -> 200
+GET {{baseUrl}}/livros/find?titulo=Pragmatic
+
+### Ex 3. Paginação com page e limit (GET /livros?page=1&limit=2) -> 200
+GET {{baseUrl}}/livros?page=1&limit=2
+
+### Ex 5. Proteção contra Mass Assignment ("id": 100) -> 400 (forbidNonWhitelisted)
+# Sem whitelist/forbidNonWhitelisted, o TypeORM aceitaria id: 100 e forçaria/sobrescreveria o registro 100!
+POST {{baseUrl}}/livros
+Content-Type: application/json
+
+{
+  "id": 100,
+  "titulo": "Tentativa Mass Assignment",
+  "autor": "Hacker"
+}
+
+### Ex 6a. PATCH atualizando editora válida -> 200 (herdado via PartialType)
+PATCH {{baseUrl}}/livros/2
+Content-Type: application/json
+
+{
+  "editora": "Alta Books"
+}
+
+### Ex 6b. PATCH com editora acima de 80 caracteres -> 400 (@MaxLength(80) herdado no UpdateLivroDto)
+PATCH {{baseUrl}}/livros/2
+Content-Type: application/json
+
+{
+  "editora": "Nome de editora extremamente longo com mais de oitenta caracteres para confirmar que o PartialType herdou a validacao MaxLength automaticamente"
 }

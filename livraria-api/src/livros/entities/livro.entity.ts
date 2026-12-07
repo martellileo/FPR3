@@ -1,37 +1,51 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import {
+  Column,
+  CreateDateColumn,
+  DeleteDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity('livros')
 export class Livro {
-    @PrimaryGeneratedColumn()
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({ length: 150, nullable: false })
-    titulo: string;
+  @Column({ length: 150 })
+  titulo: string;
 
-    @Column({ length: 100 })
-    autor: string;
+  @Column({ length: 100 })
+  autor: string;
 
-    @Column({
-        name: 'ano_publicacao', type: 'int', nullable: true
-    })
-    anoPublicacao: number | null;
+  @Column({ length: 20, unique: true, nullable: true })
+  isbn: string | null;
 
-    @Column({
-        type: 'decimal',
-        precision: 10,
-        scale: 2,
-        default: 0,
-        // o MySQL devolve DECIMAL como string; convertemos paranumber 
-        transformer: {
-            to: (value: number) => value,
-            from: (value: string) => parseFloat(value),
-        },
-    })
-    preco: number;
+  @Column({ length: 80, nullable: true })
+  editora: string | null;
 
-    @CreateDateColumn({ name: 'criado_em' })
-    criadoEm: Date;
+  @Column({ name: 'ano_publicacao', type: 'int', nullable: true })
+  anoPublicacao: number | null;
 
-    @UpdateDateColumn({ name: 'atualizado_em' })
-    atualizadoEm: Date;
+  @Column({
+    type: 'decimal',
+    precision: 10,
+    scale: 2,
+    default: 0,
+    // o MySQL devolve DECIMAL como string; convertemos para number
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string) => parseFloat(value),
+    },
+  })
+  preco: number;
+
+  @CreateDateColumn({ name: 'criado_em' })
+  criadoEm: Date;
+
+  @UpdateDateColumn({ name: 'atualizado_em' })
+  atualizadoEm: Date;
+
+  @DeleteDateColumn({ name: 'deletado_em' })
+  deletadoEm: Date | null;
 }

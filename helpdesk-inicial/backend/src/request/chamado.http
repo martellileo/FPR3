@@ -1,0 +1,16 @@
+@baseURL = http://localhost:3001/chamados
+
+### 1.
+GET {{baseURL}}/4
+
+
+###
+DELETE {{baseURL}}/
+
+###
+PATCH {{baseURL}}/5
+Content-Type: application/json
+
+{
+    "status": "FECHADO"
+}

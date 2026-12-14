@@ -1,0 +1,38 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Chamados</ion-title>
+    <ion-buttons slot="secondary">
+        <ion-button (click)="logout()"> Logout
+        </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col><strong>Titulo</strong></ion-col>
+      <ion-col><strong>Descrição</strong></ion-col>
+      <ion-col><strong>Solicitante</strong></ion-col>
+      <ion-col><strong>Prioridade</strong></ion-col>
+      <ion-col><strong>Status</strong></ion-col>
+      <ion-col><strong>Alterar</strong></ion-col>
+      <ion-col><strong>Remover</strong></ion-col>
+    </ion-row>
+    @for (item of chamados(); track item.id) {
+    <ion-row>
+      <ion-col>{{item.titulo}}</ion-col>
+      <ion-col>{{item.descricao}}</ion-col>
+      <ion-col>{{item.solicitante}}</ion-col>
+      <ion-col>{{item.prioridade}}</ion-col>
+      <ion-col>{{item.status}}</ion-col>
+      <ion-col>
+        <ion-button (click)="editar(item.id)"> Editar </ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-button (click)="remover(item.id)"> Remover </ion-button>
+      </ion-col>
+    </ion-row>
+    }
+  </ion-grid>
+</ion-content>

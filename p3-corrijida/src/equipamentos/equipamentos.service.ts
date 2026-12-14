@@ -56,14 +56,14 @@ export class EquipamentosService {
     if (status && !STATUS.includes(status)) {
       throw new BadRequestException(
         'status deve ser DISPONIVEL, EMPRESTADO ou MANUTENCAO',
-      );
+      );k
     }
     if (valorMin !== undefined && valorMin < 0) {
       throw new BadRequestException('valorMin deve ser maior ou igual a zero');
     }
 
     const where: FindOptionsWhere<Equipamento> = {};
-
+k
     if (nome) {
       where.nome = Like(`%${nome}%`);
     }

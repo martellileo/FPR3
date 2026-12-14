@@ -1,0 +1,56 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
+import { CreateEquipamentoDto } from './dto/create-equipamento.dto.js';
+import { FilterEquipamentoDto } from './dto/filter-equipamento.dto.js';
+import { UpdateEquipamentoDto } from './dto/update-equipamento.dto.js';
+import { EquipamentosService } from './equipamentos.service.js';
+
+@Controller('equipamentos')
+export class EquipamentosController {
+  constructor(private readonly equipamentosService: EquipamentosService) {}
+
+  @Post()
+  create(@Body() createEquipamentoDto: CreateEquipamentoDto) {
+    return this.equipamentosService.create(createEquipamentoDto);
+  }
+
+  @Get()
+  findAll(@Query() filtros: FilterEquipamentoDto) {
+    return this.equipamentosService.findAll(filtros);
+  }
+
+  @Get('patrimonio/:patrimonio')
+  findPatrimonio(@Param('patrimonio') patrimonio: string) {
+    return this.equipamentosService.findOnePatrimonio(patrimonio);
+  }
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.equipamentosService.findOne(id);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateEquipamentoDto: UpdateEquipamentoDto,
+  ) {
+    return this.equipamentosService.update(id, updateEquipamentoDto);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.equipamentosService.remove(id);
+  }
+}

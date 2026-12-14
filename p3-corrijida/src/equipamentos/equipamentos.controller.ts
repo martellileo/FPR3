@@ -6,13 +6,13 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseFloatPipe,
   ParseIntPipe,
   Patch,
   Post,
   Query,
 } from '@nestjs/common';
 import { CreateEquipamentoDto } from './dto/create-equipamento.dto.js';
-import { FilterEquipamentoDto } from './dto/filter-equipamento.dto.js';
 import { UpdateEquipamentoDto } from './dto/update-equipamento.dto.js';
 import { EquipamentosService } from './equipamentos.service.js';
 
@@ -26,8 +26,14 @@ export class EquipamentosController {
   }
 
   @Get()
-  findAll(@Query() filtros: FilterEquipamentoDto) {
-    return this.equipamentosService.findAll(filtros);
+  findAll(
+    @Query('nome') nome?: string,
+    @Query('categoria') categoria?: string,
+    @Query('status') status?: string,
+    @Query('valorMin', new ParseFloatPipe({ optional: true }))
+    valorMin?: number,
+  ) {
+    return this.equipamentosService.findAll(nome, categoria, status, valorMin);
   }
 
   @Get('patrimonio/:patrimonio')

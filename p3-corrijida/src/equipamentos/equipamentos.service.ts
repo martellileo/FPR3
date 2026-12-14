@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -6,9 +7,11 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Like, MoreThanOrEqual, Repository } from 'typeorm';
 import { CreateEquipamentoDto } from './dto/create-equipamento.dto.js';
-import { FilterEquipamentoDto } from './dto/filter-equipamento.dto.js';
 import { UpdateEquipamentoDto } from './dto/update-equipamento.dto.js';
 import { Equipamento } from './entities/equipamento.entity.js';
+
+const CATEGORIAS = ['NOTEBOOK', 'MONITOR', 'PROJETOR', 'OUTROS'];
+const STATUS = ['DISPONIVEL', 'EMPRESTADO', 'MANUTENCAO'];
 
 @Injectable()
 export class EquipamentosService {
@@ -39,20 +42,39 @@ export class EquipamentosService {
     return this.salvarEquipamento(equipamento);
   }
 
-  findAll(filtros: FilterEquipamentoDto): Promise<Equipamento[]> {
+  findAll(
+    nome?: string,
+    categoria?: string,
+    status?: string,
+    valorMin?: number,
+  ): Promise<Equipamento[]> {
+    if (categoria && !CATEGORIAS.includes(categoria)) {
+      throw new BadRequestException(
+        'categoria deve ser NOTEBOOK, MONITOR, PROJETOR ou OUTROS',
+      );
+    }
+    if (status && !STATUS.includes(status)) {
+      throw new BadRequestException(
+        'status deve ser DISPONIVEL, EMPRESTADO ou MANUTENCAO',
+      );
+    }
+    if (valorMin !== undefined && valorMin < 0) {
+      throw new BadRequestException('valorMin deve ser maior ou igual a zero');
+    }
+
     const where: FindOptionsWhere<Equipamento> = {};
 
-    if (filtros.nome) {
-      where.nome = Like(`%${filtros.nome}%`);
+    if (nome) {
+      where.nome = Like(`%${nome}%`);
     }
-    if (filtros.categoria) {
-      where.categoria = filtros.categoria;
+    if (categoria) {
+      where.categoria = categoria;
     }
-    if (filtros.status) {
-      where.status = filtros.status;
+    if (status) {
+      where.status = status;
     }
-    if (filtros.valorMin !== undefined) {
-      where.valor = MoreThanOrEqual(filtros.valorMin);
+    if (valorMin !== undefined) {
+      where.valor = MoreThanOrEqual(valorMin);
     }
 
     return this.equipamentosRepository.find({
